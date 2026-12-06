@@ -27,6 +27,41 @@ export function ContactContextProvider({ children }) {
     [contacts]
   );
 
+  const addContact = useCallback(
+    ({ nombre = "", telefono = "", estado = "" } = {}) => {
+      const cleanName = String(nombre ?? "").trim();
+
+      if (!cleanName) return null;
+
+      const nextId =
+        contacts.reduce(
+          (maxId, contact) =>
+            Math.max(maxId, Number(contact.id) || 0),
+          0
+        ) + 1;
+
+      const newContact = {
+        id: nextId,
+        nombre: cleanName,
+        telefono: String(telefono ?? "").trim(),
+        estado:
+          String(estado ?? "").trim() ||
+          "¡Hola! Estoy usando WhatsApp.",
+        ultima_conexion: "",
+        no_leidos: 0,
+        mensajes: [],
+      };
+
+      setContacts((currentContacts) => [
+        ...currentContacts,
+        newContact,
+      ]);
+
+      return nextId;
+    },
+    [contacts]
+  );
+
   const markAsRead = useCallback((contact_id) => {
     setContacts((currentContacts) => {
       const contact = currentContacts.find(
@@ -79,10 +114,11 @@ export function ContactContextProvider({ children }) {
     () => ({
       contacts,
       getContactById,
+      addContact,
       markAsRead,
       sendMessage,
     }),
-    [contacts, getContactById, markAsRead, sendMessage]
+    [contacts, getContactById, addContact, markAsRead, sendMessage]
   );
 
   return (

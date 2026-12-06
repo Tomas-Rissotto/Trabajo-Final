@@ -1,4 +1,5 @@
-import { useContext, useMemo, useState } from "react";
+import { useContext, useMemo } from "react";
+import { useSearchParams } from "react-router";
 import { ContactContext } from "../../Context/ContactContext/ContactContext";
 import SidebarHeader from "../SidebarHeader/SidebarHeader";
 import SearchBar from "../SearchBar/SearchBar";
@@ -16,8 +17,14 @@ function normalize(text) {
 
 export default function Sidebar() {
   const { contacts } = useContext(ContactContext);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [activeFilter, setActiveFilter] = useState("todos");
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const searchTerm = searchParams.get("q") ?? "";
+
+  const activeFilter =
+    searchParams.get("filtro") === "no-leidos"
+      ? "no-leidos"
+      : "todos";
 
   const filteredContacts = useMemo(() => {
     const term = normalize(searchTerm);
@@ -41,6 +48,30 @@ export default function Sidebar() {
     });
   }, [contacts, searchTerm, activeFilter]);
 
+  function handleSearchChange(value) {
+    const nextParams = new URLSearchParams(searchParams);
+
+    if (value) {
+      nextParams.set("q", value);
+    } else {
+      nextParams.delete("q");
+    }
+
+    setSearchParams(nextParams, { replace: true });
+  }
+
+  function handleFilterChange(value) {
+    const nextParams = new URLSearchParams(searchParams);
+
+    if (value && value !== "todos") {
+      nextParams.set("filtro", value);
+    } else {
+      nextParams.delete("filtro");
+    }
+
+    setSearchParams(nextParams, { replace: true });
+  }
+
   const emptyMessage = searchTerm.trim()
     ? "No se encontraron chats"
     : activeFilter === "no-leidos"
@@ -53,12 +84,12 @@ export default function Sidebar() {
 
       <SearchBar
         value={searchTerm}
-        onChange={setSearchTerm}
+        onChange={handleSearchChange}
       />
 
       <ChatFilters
         activeFilter={activeFilter}
-        onChange={setActiveFilter}
+        onChange={handleFilterChange}
       />
 
       <ContactList
