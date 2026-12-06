@@ -1,0 +1,70 @@
+.chat-input {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--wa-chat-header);
+}
+
+.chat-input-button,
+.chat-input-send {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #54656f;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.chat-input-button:hover,
+.chat-input-send:hover {
+  background: rgba(11, 20, 26, 0.08);
+}
+
+.chat-input-send.active {
+  color: var(--wa-green-dark);
+}
+
+.chat-input-field {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  background: var(--wa-panel);
+  color: var(--wa-text);
+  font-size: 15px;
+}
+
+.chat-input-field::placeholder {
+  color: var(--wa-text-secondary);
+}
+
+.chat-input-field:focus-visible {
+  outline: 2px solid var(--wa-green);
+  outline-offset: 2px;
+}
+
+.chat-input-button:focus-visible,
+.chat-input-send:focus-visible {
+  outline: 2px solid var(--wa-green);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .chat-input {
+    gap: 4px;
+    padding: 6px 10px;
+  }
+
+  .chat-input-button {
+    width: 36px;
+    height: 36px;
+  }
+}

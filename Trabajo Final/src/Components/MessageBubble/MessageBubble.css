@@ -1,0 +1,66 @@
+.message-row {
+  display: flex;
+  width: 100%;
+}
+
+.message-row.outgoing {
+  justify-content: flex-end;
+}
+
+.message-row.incoming {
+  justify-content: flex-start;
+}
+
+.message-bubble {
+  position: relative;
+  max-width: min(65%, 560px);
+  padding: 6px 8px 6px 9px;
+  border-radius: 8px;
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+  font-size: 14.2px;
+  line-height: 19px;
+  color: var(--wa-text);
+}
+
+.message-row.outgoing .message-bubble {
+  background: var(--wa-bubble-out);
+  border-top-right-radius: 0;
+}
+
+.message-row.incoming .message-bubble {
+  background: var(--wa-bubble-in);
+  border-top-left-radius: 0;
+}
+
+.message-text {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.message-meta {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 3px;
+  margin-top: 2px;
+  color: var(--wa-text-secondary);
+  font-size: 11px;
+  line-height: 15px;
+  white-space: nowrap;
+}
+
+.message-tick {
+  display: inline-flex;
+  align-items: center;
+  color: var(--wa-text-secondary);
+}
+
+.message-tick.read {
+  color: #53bdeb;
+}
+
+@media (max-width: 768px) {
+  .message-bubble {
+    max-width: 82%;
+  }
+}

@@ -1,0 +1,38 @@
+.chat-screen {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--wa-chat-bg);
+}
+
+.chat-not-found {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  color: var(--wa-text-secondary);
+}
+
+.chat-not-found h2 {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--wa-text);
+}
+
+.chat-not-found p {
+  font-size: 14px;
+}
+
+.chat-not-found a {
+  margin-top: 8px;
+  color: var(--wa-green-dark);
+  font-weight: 500;
+}

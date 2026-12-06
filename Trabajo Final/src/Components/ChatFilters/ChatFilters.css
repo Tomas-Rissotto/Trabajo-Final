@@ -1,0 +1,38 @@
+.chat-filters {
+  display: flex;
+  gap: 8px;
+  padding: 0 12px 8px;
+  flex-shrink: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chat-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.chat-filter {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--wa-search-bg);
+  color: var(--wa-text-secondary);
+  font-size: 13px;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.chat-filter:hover {
+  background: #e9edef;
+}
+
+.chat-filter.active {
+  background: var(--wa-green-light);
+  color: var(--wa-green-dark);
+}
+
+.chat-filter:focus-visible {
+  outline: 2px solid var(--wa-green);
+  outline-offset: 2px;
+}

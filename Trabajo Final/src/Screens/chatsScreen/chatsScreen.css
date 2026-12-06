@@ -1,0 +1,32 @@
+.chats-layout {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--wa-bg);
+}
+
+.chats-main {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--wa-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .chats-layout:not(.chat-open) .chats-main {
+    display: none;
+  }
+
+  .chats-layout.chat-open .sidebar {
+    display: none;
+  }
+
+  .chats-layout.chat-open .chats-main {
+    display: flex;
+    width: 100%;
+  }
+}

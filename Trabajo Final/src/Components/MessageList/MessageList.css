@@ -1,0 +1,49 @@
+.message-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 6%;
+  background: var(--wa-chat-bg);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(11, 20, 26, 0.2) transparent;
+}
+
+.message-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.message-list::-webkit-scrollbar-thumb {
+  background: rgba(11, 20, 26, 0.2);
+  border-radius: 3px;
+}
+
+.message-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.message-list-day {
+  align-self: center;
+  margin-bottom: 12px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--wa-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 1px 1px rgba(11, 20, 26, 0.08);
+}
+
+.message-list-empty {
+  align-self: center;
+  margin: auto;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--wa-text-secondary);
+  font-size: 13px;
+  text-align: center;
+}
