@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router";
 import Avatar from "../../Components/Avatar/Avatar";
 import { BackIcon } from "../../Components/Icons/Icons";
 import { ContactContext } from "../../Context/ContactContext/ContactContext";
-import "./NuevoContactoScreen.css";
+import "./nuevoContactoScreen.css";
 
 export default function NuevoContactoScreen() {
   const { addContact } = useContext(ContactContext);
